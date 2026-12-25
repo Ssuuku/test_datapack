@@ -1,0 +1,17 @@
+# Project Rules: Minecraft Datapack (card_game)
+
+## 1. Environment & Version
+- Target Minecraft Version: Java Edition 1.21.11
+- Namespace: `card_game`
+- Keep syntax strictly compatible with 1.21.11 (`function` folder, modern item components, macro syntax if needed).
+
+## 2. Architecture & Multiplayer Rules
+- **Multiplayer Safe:** `@p` やプレイヤー名へのハードコードは禁止。参加時に付与する連番ID (`card_game.pid`) とタグ (`card_game.joined`) で各プレイヤーを識別すること。
+- **Data Storage First:** 山札・手札・捨て札・場のカードなど、順番や枚数が変動するデータは `storage card_game:state` 等のNBTリストで管理すること。
+- **Plan First:** 複数ファイルを編集・削除する前、またはデータ構造を変更する前は、必ず `Plan` モードで変更予定ファイルと影響範囲を提示すること。
+- **Minimal Changes:** 1回の指示につき1機能だけ実装し、無関係なファイルを勝手に書き換えないこと。
+- **Naming Convention:** スコアボード・タグ・ストレージ名はすべて `card_game.` または `card_game:` で始めること。
+
+## 3. Verification Flow
+- 実装完了後は、必ずMinecraft側での `/reload` 手順と、テスト用の確認コマンドを提示すること。
+- 構文エラーが疑われる場合は推測で直さず、ユーザーに `latest.log` のエラー行を求めること。
